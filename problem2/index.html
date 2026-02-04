@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Swap - Standalone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <div class="swap-container">
+      <div class="swap-header">
+        <h1><span class="gradient-text">Swap</span> Assets</h1>
+        <p class="subtitle">Exchange crypto instantly at the best rates</p>
+      </div>
+
+      <form class="swap-form" id="swapForm">
+        <!-- From Token -->
+        <div class="input-group">
+          <label>You send</label>
+          <div class="input-container">
+            <input
+              type="text"
+              id="fromAmount"
+              placeholder="0.00"
+              class="amount-input"
+            />
+            <div style="position: relative;">
+              <button type="button" class="token-selector" id="fromTokenBtn">
+                <img id="fromTokenImg" src="" alt="" />
+                <span id="fromTokenSymbol">BTC</span>
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </button>
+              <div class="dropdown" id="fromDropdown"></div>
+            </div>
+          </div>
+          <div class="usd-value" id="fromUsdValue"></div>
+        </div>
+
+        <!-- Swap Button -->
+        <div class="swap-button-container">
+          <button type="button" class="swap-tokens-btn" id="swapBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M7 10L12 15L17 10" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+              <path d="M17 14L12 9L7 14" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- To Token -->
+        <div class="input-group">
+          <label>You receive</label>
+          <div class="input-container">
+            <input
+              type="text"
+              id="toAmount"
+              placeholder="0.00"
+              class="amount-input readonly"
+              readonly
+            />
+            <div style="position: relative;">
+              <button type="button" class="token-selector" id="toTokenBtn">
+                <img id="toTokenImg" src="" alt="" />
+                <span id="toTokenSymbol">ETH</span>
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </button>
+              <div class="dropdown" id="toDropdown"></div>
+            </div>
+          </div>
+          <div class="usd-value" id="toUsdValue"></div>
+        </div>
+
+        <!-- Rate Info -->
+        <div class="rate-info hidden" id="rateInfo">
+          <div class="rate-row">
+            <span>Exchange Rate</span>
+            <span id="exchangeRate"></span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="confirm-btn" id="confirmBtn">
+          Confirm Swap
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
